@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How a robot vacuum got a second remote: a chat command and a small web panel instead of the phone app. Live route, kept maps and honest errors. All screens use invented data.">
+<meta property="og:title" content="Hermes DeeBot case study">
+<meta property="og:description" content="How a robot vacuum got a second remote: a chat command and a small web panel instead of the phone app. Live route, kept maps and honest errors. All screens use invented data.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mkemalkahraman.github.io/hermesdeebot-case-study/">
+<meta property="og:image" content="https://mkemalkahraman.github.io/hermesdeebot-case-study/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mkemalkahraman.github.io/hermesdeebot-case-study/img/og.png">
+<link rel="canonical" href="https://mkemalkahraman.github.io/hermesdeebot-case-study/">
+<title>Hermes DeeBot: a robot vacuum run from chat (case study)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&display=swap">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="ortak.css">
+<script src="ortak.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+  <section>
+    <div class="hero">
+      <div>
+        <p class="label">Case study · Web app</p>
+        <h1>Hermes DeeBot</h1>
+        <p class="note">(Hermes is the name of the robot)</p>
+        <p class="lead">A robot vacuum that I run from a chat and from my own web panel, not from the phone app. It cleans rooms in the order I give and says so when something went wrong.</p>
+        <ul class="chips"><li>Python 3.14</li><li>aiohttp</li><li>Plain JavaScript</li><li>pytest</li><li>GitHub Actions</li></ul>
+      </div>
+      <div class="stage">
+        <figure class="phone"><img src="img/live.webp" width="780" height="1688" alt="Panel during a cleaning: a floor plan with five rooms, an orange line showing the route so far, the robot inside one room and a card for the running job"></figure>
+        <figure class="phone"><img src="img/rooms.webp" width="780" height="1688" alt="Three rooms selected on the floor plan, numbered 1 to 3 in cleaning order, with a Start button below"></figure>
+        <figure class="phone"><img src="img/door.webp" width="780" height="1688" alt="Warning at the top of the panel: the robot came back without entering the storeroom, a door or the way may be closed"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stats">
+      <div><b>579</b><span>automated tests, all passing</span></div>
+      <div><b>25</b><span>Python modules, every one type-checked</span></div>
+      <div><b>20 s</b><span>between updates of the live route</span></div>
+      <div><b>5 min</b><span>without moving, and the robot is sent home</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Why I built it</p>
+    <h2>I wanted to say it once and trust the answer</h2>
+    <p>The robot sometimes started its map from zero, got stuck under chairs, or wandered off from the rooms I had picked. I had stopped trusting the phone app with it. I already talk to an AI assistant in a chat every day, so I wanted to write "vacuum the library and the workshop, quietly" there and be done.</p>
+    <p>Hermes DeeBot is the tool behind that sentence. The assistant runs one tested command, the program watches the robot until it is back on its dock, and a web panel shows the same job on a map.</p>
+  </section>
+
+  <section>
+    <div class="row">
+      <div class="text">
+        <p class="label">Chat and panel</p>
+        <h2>One sentence, or a few taps</h2>
+        <p>In the chat, the assistant turns my sentence into a command with rooms, order and suction power. In the panel I tap the rooms on the map, and the order of the taps is the order of cleaning. Both start the same kind of job, so a job started in the chat also shows up in the panel.</p>
+        <ul class="points">
+          <li>The rooms go out as one task, in the order given, and are never reshuffled</li>
+          <li>Only one job runs at a time. A second one is refused, not queued behind your back</li>
+          <li>Before it starts, the panel shows the rooms, the power and the number of passes in one line</li>
+        </ul>
+        <p class="note">The app is in Turkish. "Temizliği başlat" means "start cleaning". "Alan", "Otomatik" and "Özel" mean "rooms", "automatic" and "custom area". "Sessiz" means "quiet".</p>
+      </div>
+      <div class="shots">
+        <figure class="phone"><img src="img/rooms.webp" width="780" height="1688" loading="lazy" alt="Floor plan with the library, the workshop and the playroom selected and numbered in cleaning order"><figcaption>Rooms in order</figcaption></figure>
+        <figure class="phone"><img src="img/confirm.webp" width="780" height="1688" loading="lazy" alt="Confirmation window that lists the three rooms in order, quiet power and one pass, with Cancel and Start buttons"><figcaption>One last look</figcaption></figure>
+      </div>
+    </div>
+    <figure class="wide-shot"><img src="img/command.webp" width="1504" height="960" loading="lazy" alt="Command line output of two cleaning jobs. The first enters the library and the workshop and ends as finished. The second returns without entering the storeroom and ends with a problem line"><figcaption>What the assistant sees: the real tool, run against a fake robot (invented data, shortened)</figcaption></figure>
+  </section>
+
+  <section>
+    <div class="row flip">
+      <div class="text">
+        <p class="label">Live route</p>
+        <h2>Watch the line grow</h2>
+        <p>While the robot cleans and someone has the panel open, the route is read again every 20 seconds and drawn on the map. When the robot is back on its dock, the map is saved with the full route, so the panel can show where it went after the job is over.</p>
+        <ul class="points">
+          <li>The panel names the room the robot is in</li>
+          <li>A job card shows the room, the step and the time so far</li>
+          <li>If the route has not changed, the phone gets a short "nothing new" answer and no map is sent</li>
+        </ul>
+        <p class="note">"Temizliyor" means "cleaning". "Son rota" means "last route". "Duraklat" and "Durdur" mean "pause" and "stop".</p>
+      </div>
+      <div class="shots">
+        <figure class="phone"><img src="img/live.webp" width="780" height="1688" loading="lazy" alt="Half-finished route in the workshop with the robot marker at the end of the line"><figcaption>During the job</figcaption></figure>
+        <figure class="phone"><img src="img/last.webp" width="780" height="1688" loading="lazy" alt="Finished route through two rooms, with the robot back on its dock"><figcaption>After the job</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="row">
+      <div class="text">
+        <p class="label">Map record</p>
+        <h2>The map has a history</h2>
+        <p>The robot can lose its map or start a new one. So the panel keeps copies: one after each cleaning, one every six hours, and one whenever I ask. Each copy is compared with the one before it.</p>
+        <ul class="points">
+          <li>If rooms disappear or appear between two copies, a warning says how many</li>
+          <li>Each copy can be opened as a picture or as a drawing file</li>
+          <li>A copy is written whole or not at all, so a full disk cannot leave half a map</li>
+        </ul>
+        <p class="note">"Geçmiş" means "history". "Şimdi yedekle" means "save a copy now". "Periyodik" means "scheduled" and "Elle" means "by hand".</p>
+      </div>
+      <div class="shots"><figure class="phone one"><img src="img/history.webp" width="780" height="1688" loading="lazy" alt="History tab with six saved maps, each with a date, the reason it was saved, the number of rooms and links to open it"><figcaption>Saved maps (invented dates)</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="row flip">
+      <div class="text">
+        <p class="label">Closed door</p>
+        <h2>"A door may be closed"</h2>
+        <p>A robot that finds a closed door does not report an error. It turns around and goes home, which looks exactly like a finished job. The program follows the position during the job and knows which rooms the robot was seen in. If it comes back without entering a room it was sent to, the job ends as a problem and the message names the room.</p>
+        <ul class="points">
+          <li>It needs at least three position readings before it judges. With fewer it says nothing</li>
+          <li>One tap on "Anladım" puts the warning away</li>
+          <li>The chat gets the same sentence as the panel</li>
+        </ul>
+        <p class="note">The banner says "the robot returned to the dock without entering the storeroom; a door or the way may be closed". "Anladım" means "got it".</p>
+      </div>
+      <div class="shots"><figure class="phone one"><img src="img/door.webp" width="780" height="1688" loading="lazy" alt="Yellow banner above the map that says the storeroom was not entered and a door may be closed"><figcaption>The warning after such a job</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="row">
+      <div class="text">
+        <p class="label">Honest status</p>
+        <h2>"Unknown" is an answer too</h2>
+        <p>Sometimes a reading is missing or makes no sense, such as a battery level above 100. The panel used to fail on such a value or show it as it was. Now each field is checked on its own: a bad one becomes "unknown" and the rest of the screen keeps working.</p>
+        <ul class="points">
+          <li>If the robot cannot be reached, the panel says so and does not show the last state as if it were current</li>
+          <li>A reading older than 30 seconds is marked as old</li>
+          <li>Stop and Dock stay available while the state is unknown</li>
+        </ul>
+        <p class="note">"Durum bilinmiyor" means "state unknown". "Konum bilinmiyor" means "position unknown". "Veri eski" means "old data". "Robota ulaşılamıyor" means "the robot cannot be reached".</p>
+      </div>
+      <div class="shots">
+        <figure class="phone"><img src="img/battery.webp" width="780" height="1688" loading="lazy" alt="Panel with a dash in place of the battery level and an unknown position, while the rest of the screen works"><figcaption>One bad reading</figcaption></figure>
+        <figure class="phone"><img src="img/unknown.webp" width="780" height="1688" loading="lazy" alt="Panel that cannot reach the robot: state unknown, data marked as old, Start replaced by a disabled button, Stop and Dock still active"><figcaption>No answer at all</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="lessons">
+    <p class="label">Lessons</p>
+    <h2>What actually went wrong</h2>
+    <div class="cards">
+      <div class="card"><p class="label">Before the tool</p><h3>The same rooms, cleaned twice</h3><p>At first the assistant wrote a small script for each request. The scripts were copies of each other, each with its own small differences. One of them misread that the robot was already working and sent it through the same rooms again.</p><p><b>Fix:</b> the scripts were replaced by one command with tests. It checks the robot first, and a lock file allows one job at a time, whether it comes from the chat or from the panel.</p><p class="lesson">If you write the same script three times, it wants to be a tool.</p></div>
+      <div class="card"><p class="label">Wrong success</p><h3>The finished job that cleaned nothing</h3><p>The robot left its dock, drove around for a few minutes and came back. There was no error code, so the job was recorded as finished. It had never entered the rooms it was sent to, because a door was closed.</p><p><b>Fix:</b> the job now compares the rooms it was given with the rooms the robot was seen in. A test plays the same story with a fake robot.</p><p class="lesson">"No error" is not the same as "done".</p></div>
+      <div class="card"><p class="label">Too many questions</p><h3>138,000 questions a day</h3><p>The panel asked the robot for about eight values every five seconds, day and night, even when nobody was looking and the robot was asleep on its dock. That adds up to about 138,000 requests a day.</p><p><b>Fix:</b> the pace now depends on need. Two seconds while the robot moves, five while someone watches, five minutes when all is quiet. Opening the panel wakes it up at once.</p><p class="lesson">Multiply by a day before you pick an interval.</p></div>
+      <div class="card"><p class="label">Too clever</p><h3>The feature I took out</h3><p>When the robot loses its place on the map, it can find it again by driving a little. I had the program do this by itself before a job. It failed four reviews.</p><p><b>Fix:</b> the automatic part was removed. A lost robot is reported, cleaning is refused with the reason, and a person starts the search with a button.</p><p class="lesson">If a feature fails review four times, question the feature.</p></div>
+      <div class="card"><p class="label">Updates</p><h3>The update that would have said "fine"</h3><p>A script updates the panel and then checks that it answers. A review found the hole: if the restart itself failed, the old version could still be running and answer the check. The script would then report success.</p><p><b>Fix:</b> a failed restart now leads straight back to the previous version. The test for it was written first and failed against the old script.</p><p class="lesson">Check that the new thing answers, not that something answers.</p></div>
+      <div class="card"><p class="label">Clean machine</p><h3>It worked here and nowhere else</h3><p>Two new folders joined the project. All tests passed on my machine. On a clean machine the project could not even be installed, because the packaging tool no longer knew which folder was the program.</p><p><b>Fix:</b> the folder is now named in the settings, and a test checks it. The automatic check on a fresh machine had caught it before the change was merged.</p><p class="lesson">Your own machine remembers things a new one does not.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Under the hood</p>
+    <h2>The parts that are not on screen</h2>
+    <div class="cards">
+      <div class="card"><h3>Updates that wait for the robot</h3><p>The panel is updated by one script. It starts only if the robot is on its dock and that reading is at most ten seconds old. It runs all Python tests, looks at the robot again, restarts the panel and checks the page. If a step fails, it goes back to the previous version. It never sends a command to the robot.</p></div>
+      <div class="card"><h3>A job that keeps watch</h3><p>Each job follows the robot until it is home. Five minutes without moving, a pause of 30 minutes, an error code or a lost connection all end the same way: stop, then back to the dock, repeated if needed. If the battery runs low and the robot goes home in the middle of a room, that room is not counted as done.</p></div>
+      <div class="card"><h3>Stop means stop</h3><p>Stop and Dock do not wait behind other requests. Cancelling the job and stopping the robot are sent side by side, each with its own time limit. Once the way home has started, a second cancel cannot interrupt it.</p></div>
+      <div class="card"><h3>Tests without a robot</h3><p>The tests use a fake robot and a fake clock, so an hour of cleaning takes a moment and nothing moves in the house. They play the bad days too: a robot that is lifted, a full disk, a broken file, an answer that never comes.</p></div>
+      <div class="card"><h3>Checks on every change</h3><p>Every change goes through a pull request, even mine. Tests, type checks, a linter and a search for unused code run on a clean machine, and the main branch accepts nothing without a pass. Library versions are locked with checksums, and a scan looks for known problems in them every week.</p></div>
+      <div class="card"><h3>Small files, no framework</h3><p>The panel is plain HTML, CSS and JavaScript with no build step, and a test limits the size of its main files. The largest script was recently split into six files by job. The same 46 steps were played in a real browser before and after the split: the page and every request were identical.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Timeline</p>
+    <h2>About three weeks, in seven steps</h2>
+    <ol class="timeline">
+      <li><b>26 Nov 2026</b><span>First version: a local page with the robot's status, its map and saved copies of the map.</span></li>
+      <li><b>28 Nov</b><span>The command line tool and the job that watches the robot. The assistant can now run a cleaning from the chat.</span></li>
+      <li><b>1 to 2 Dec</b><span>A new panel design and fixes to the cleaning jobs.</span></li>
+      <li><b>12 Dec</b><span>The panel asks the robot only when needed, knows which room it is in and can be added to a phone's home screen.</span></li>
+      <li><b>13 Dec</b><span>A day of reviews and fixes: Stop always gets through, a lost robot is reported, a room that was not entered is not "done", and the last route is kept.</span></li>
+      <li><b>14 Dec</b><span>The live route. The largest Python files are split, and automatic checks start to run on every change.</span></li>
+      <li><b>15 Dec</b><span>Type checks cover every module, odd readings become "unknown", updates wait for the robot, and the black, white and amber look arrives (0.1.0 to 0.3.1).</span></li>
+    </ol>
+  </section>
+
+  <section id="about">
+    <p class="label">About</p>
+    <h2>Who did what</h2>
+    <p>Product decisions, house rules and testing with the real robot are mine. The code was written together with Claude, as a pair programmer, and other AI models reviewed it. Every screen on this page uses an invented floor plan, invented rooms, routes and dates. The app interface is in Turkish, and the Turkish labels are explained next to each screen.</p>
+    <p>This is a personal project. Not affiliated with or endorsed by Ecovacs.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Case studies">
+      <a href="https://mkemalkahraman.github.io/sevkiyatdefteri-case-study/">Sevkiyat Defteri</a>
+      <a href="https://mkemalkahraman.github.io/fisasistan-case-study/">FişAsistan</a>
+      <a href="https://mkemalkahraman.github.io/masraf-case-study/">Masraf</a>
+      <a href="https://mkemalkahraman.github.io/ayizi-case-study/">Ayİzi</a>
+      <a href="https://mkemalkahraman.github.io/hermesdeebot-case-study/" aria-current="page">Hermes DeeBot</a>
+    </nav>
+    <p>Hermes DeeBot case study · No source code is published · All data shown is invented</p>
+  </div>
+</footer>
+</body>
+</html>

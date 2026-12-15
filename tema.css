@@ -1,0 +1,8 @@
+/* Hermes DeeBot: kat planı. Sıcak kağıt zemin, panelin mavisi. Yalnız bu dosya projeye özeldir. */
+:root {
+  --bg: #f5f4f0; --surface: #ffffff; --ink: #1a1c20; --muted: #5d6068; --line: #dfddd5; --accent: #1a5fc7; --accent-soft: #e0eafa; --phone: #23262c; --shadow: 0 20px 44px -20px rgba(26, 28, 32, 0.42);
+  --radius: 10px; --radius-chip: 999px; --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --display-weight: 800; --body: "DM Sans", "Segoe UI", system-ui, sans-serif; --mono: "DM Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111317; --surface: #1a1d23; --ink: #eceef2; --muted: #a2a7b2; --line: #2c313b; --accent: #7cb0ff; --accent-soft: #1b2c47; --phone: #363b46; --shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.75); color-scheme: dark; }
+}
