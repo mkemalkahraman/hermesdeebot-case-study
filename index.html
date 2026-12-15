@@ -175,7 +175,7 @@
       <div class="card"><h3>Stop means stop</h3><p>Stop and Dock do not wait behind other requests. Cancelling the job and stopping the robot are sent side by side, each with its own time limit. Once the way home has started, a second cancel cannot interrupt it.</p></div>
       <div class="card"><h3>Tests without a robot</h3><p>The tests use a fake robot and a fake clock, so an hour of cleaning takes a moment and nothing moves in the house. They play the bad days too: a robot that is lifted, a full disk, a broken file, an answer that never comes.</p></div>
       <div class="card"><h3>Checks on every change</h3><p>Every change goes through a pull request, even mine. Tests, type checks, a linter and a search for unused code run on a clean machine, and the main branch accepts nothing without a pass. Library versions are locked with checksums, and a scan looks for known problems in them every week.</p></div>
-      <div class="card"><h3>Small files, no framework</h3><p>The panel is plain HTML, CSS and JavaScript with no build step, and a test limits the size of its main files. The largest script was recently split into six files by job. The same 46 steps were played in a real browser before and after the split: the page and every request were identical.</p></div>
+      <div class="card"><h3>Small files, no framework</h3><p>The main panel is plain HTML, CSS and JavaScript with no build step, and a test limits the size of its main files. The largest script was recently split into six files by job. The same 46 steps were played in a real browser before and after the split: the page and every request were identical.</p></div>
     </div>
   </section>
 
